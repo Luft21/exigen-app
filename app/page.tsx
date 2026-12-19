@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  Activity,
   ArrowRight,
   Shield,
   Clock,
@@ -27,8 +26,8 @@ export default function LandingPage() {
       <header className="relative z-10 shrink-0 border-b border-white/5">
         <div className="flex items-center px-6 py-4 max-w-6xl mx-auto w-full">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[hsl(210,45%,43%)]">
-              <Activity className="h-4 w-4 text-white" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-transparent overflow-hidden">
+              <img src="/logo.png" alt="EXIGEN Logo" className="h-8 w-8 object-contain" />
             </div>
             <span className="font-heading text-sm font-bold tracking-wider text-white">EXIGEN</span>
           </div>

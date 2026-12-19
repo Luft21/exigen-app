@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/sidebar";
 
 const navItems = [
-  { title: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { title: "Tiket Komplain", href: "/tiket", icon: Ticket },
   { title: "Aset", href: "/aset", icon: Box },
   { title: "Maintenance", href: "/maintenance", icon: Wrench },
@@ -55,9 +55,9 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon" variant="sidebar">
       <SidebarHeader className="border-b border-sidebar-border px-4 py-5">
-        <Link href="/dashboard" className="flex items-center gap-3 group">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
-            <Activity className="h-5 w-5" />
+        <Link href="/dashboard" prefetch={false} className="flex items-center gap-3 group">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-transparent transition-transform group-hover:scale-105 overflow-hidden">
+            <img src="/logo.png" alt="EXIGEN Logo" className="h-9 w-9 object-contain" />
           </div>
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
             <span className="font-heading text-sm font-bold tracking-tight text-sidebar-foreground">
@@ -94,7 +94,7 @@ export function AppSidebar() {
                       "bg-primary text-primary-foreground font-semibold shadow-md hover:bg-primary/90 hover:text-primary-foreground"
                     )}
                   >
-                    <Link href={item.href} className="flex w-full items-center gap-2">
+                    <Link href={item.href} prefetch={false} className="flex w-full items-center gap-2">
                       <item.icon className="h-4 w-4 shrink-0" />
                       <span>{item.title}</span>
                     </Link>

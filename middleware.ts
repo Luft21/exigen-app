@@ -31,6 +31,6 @@ export default withAuth(
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|login|public).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|login|logo.png|.*\\.png|.*\\.svg).*)",
   ],
 };

@@ -4,7 +4,7 @@ import { signIn } from "next-auth/react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Activity, ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -45,8 +45,8 @@ export default function LoginPage() {
 
         {/* Logo + heading */}
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[hsl(210,45%,43%)]">
-            <Activity className="h-6 w-6 text-white" />
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-transparent overflow-hidden">
+            <img src="/logo.png" alt="EXIGEN Logo" className="h-12 w-12 object-contain" />
           </div>
           <h1 className="font-heading text-xl font-bold">Sign in to Exigen</h1>
           <p className="mt-1.5 text-sm text-white/40">For Management and Technicians</p>

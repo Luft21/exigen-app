@@ -59,6 +59,11 @@ model MasterAsset {
   healthStatus        String
 
   complaints          AssetComplaint[]
+
+  @@index([status])
+  @@index([sisaUmurHari])
+  @@index([lokasiGedung])
+  @@index([kategori])
 }
 
 model AssetComplaint {
@@ -90,6 +95,12 @@ model AssetComplaint {
   
   idManajemenApproval String?
   manajemenApproval   User?    @relation("ManajemenApproval", fields: [idManajemenApproval], references: [id])
+
+  @@index([idAset])
+  @@index([statusTiket])
+  @@index([tanggalPerencanaan])
+  @@index([tanggalSelesai])
+  @@index([idTeknisi])
 }
 
 model ReplacementHistory {
@@ -128,5 +139,7 @@ model KomplainPerbaikan {
   requiresFollowUp    Boolean
   statusStaging       String   @default("OPEN") // OPEN, DRAFT, ASSIGNED
   tanggalDibuat       DateTime @default(now())
+
+  @@index([statusStaging])
 }
 

@@ -7,8 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import prisma from "@/lib/prisma";
 
 export const metadata = {
-  title: "Overview",
-  description: "Dashboard overview prediksi umur aset dan early warning system.",
+  title: "Dashboard",
+  description: "Dashboard prediksi umur aset dan early warning system.",
 };
 
 type Props = {
@@ -54,7 +54,6 @@ export default async function OverviewPage({ searchParams }: Props) {
     asetGanti, 
     avgUmur, 
     maintenanceComplaints, 
-    complaintsWithAsset, 
     tiketMasuk,
     distinctPlans,
     finishedComplaints,
@@ -75,19 +74,6 @@ export default async function OverviewPage({ searchParams }: Props) {
       },
       select: { idAset: true }
     }),
-    prisma.assetComplaint.findMany({
-      where: {
-        ...(period !== "all" && { tanggalPerencanaan: dateFilter })
-      },
-      select: {
-        tanggalPerencanaan: true,
-        asset: {
-          select: {
-            lokasiGedung: true
-          }
-        }
-      }
-    }),
     prisma.komplainPerbaikan.count({ 
       where: { 
         statusStaging: { in: ["OPEN", "DRAFT"] },
@@ -102,13 +88,9 @@ export default async function OverviewPage({ searchParams }: Props) {
       select: {
         idAset: true,
         tanggalSelesai: true,
-        asset: {
-          select: {
-            kategori: true,
-            subKategori: true,
-            tipe: true
-          }
-        }
+        kategori: true,
+        subKategori: true,
+        tipe: true
       },
       orderBy: { tanggalSelesai: 'asc' }
     }),
@@ -214,8 +196,7 @@ export default async function OverviewPage({ searchParams }: Props) {
     if (list.length < 2) return;
 
     const sample = list[0];
-    if (!sample.asset) return;
-    const key = `${sample.asset.kategori}|${sample.asset.subKategori}|${sample.asset.tipe}`;
+    const key = `${sample.kategori}|${sample.subKategori}|${sample.tipe}`;
     const targetIntervalDays = planCache[key] || 30;
 
     for (let i = 1; i < list.length; i++) {
@@ -291,7 +272,7 @@ export default async function OverviewPage({ searchParams }: Props) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-heading text-xl font-bold tracking-tight">Overview</h2>
+          <h2 className="font-heading text-xl font-bold tracking-tight">Dashboard</h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Ringkasan kesehatan aset dan prediksi umur dari model Random Forest Regressor.
           </p>
